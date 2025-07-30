@@ -1,0 +1,206 @@
+<div class="equipment-create">
+  <div class="equipment-create__header">
+    <h1 class="equipment-create__title">Add New Equipment</h1>
+    <p class="equipment-create__subtitle">List your farm equipment for rent</p>
+  </div>
+
+  <form [formGroup]="equipmentForm" (ngSubmit)="onSubmit()" class="equipment-create__form">
+    <div class="equipment-create__section">
+      <h2 class="equipment-create__section-title">Basic Information</h2>
+      
+      <div class="equipment-create__form-row">
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Title *</label>
+          <input 
+            type="text" 
+            formControlName="title"
+            class="equipment-create__input"
+            placeholder="e.g., John Deere 5075E Tractor">
+          <div class="equipment-create__error" *ngIf="equipmentForm.get('title')?.invalid && equipmentForm.get('title')?.touched">
+            <span *ngIf="equipmentForm.get('title')?.hasError('required')">Title is required</span>
+            <span *ngIf="equipmentForm.get('title')?.hasError('minlength')">Title must be at least 3 characters</span>
+          </div>
+        </div>
+
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Category *</label>
+          <select formControlName="category" class="equipment-create__select">
+            <option value="">Select Category</option>
+            <option *ngFor="let category of categories" [value]="category.value">
+              {{ category.label }}
+            </option>
+          </select>
+          <div class="equipment-create__error" *ngIf="equipmentForm.get('category')?.invalid && equipmentForm.get('category')?.touched">
+            Category is required
+          </div>
+        </div>
+      </div>
+
+      <div class="equipment-create__form-group">
+        <label class="equipment-create__label">Description *</label>
+        <textarea 
+          formControlName="description"
+          class="equipment-create__textarea"
+          placeholder="Describe your equipment, its features, and any special notes..."></textarea>
+        <div class="equipment-create__error" *ngIf="equipmentForm.get('description')?.invalid && equipmentForm.get('description')?.touched">
+          <span *ngIf="equipmentForm.get('description')?.hasError('required')">Description is required</span>
+          <span *ngIf="equipmentForm.get('description')?.hasError('minlength')">Description must be at least 10 characters</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-create__section">
+      <h2 class="equipment-create__section-title">Equipment Details</h2>
+      
+      <div class="equipment-create__form-row">
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Brand *</label>
+          <input 
+            type="text" 
+            formControlName="brand"
+            class="equipment-create__input"
+            placeholder="e.g., John Deere">
+        </div>
+
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Model *</label>
+          <input 
+            type="text" 
+            formControlName="model"
+            class="equipment-create__input"
+            placeholder="e.g., 5075E">
+        </div>
+
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Year *</label>
+          <input 
+            type="number" 
+            formControlName="year"
+            class="equipment-create__input"
+            placeholder="e.g., 2020">
+        </div>
+      </div>
+
+      <div class="equipment-create__form-row">
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Subcategory *</label>
+          <input 
+            type="text" 
+            formControlName="subcategory"
+            class="equipment-create__input"
+            placeholder="e.g., Utility Tractor">
+        </div>
+
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Condition *</label>
+          <select formControlName="condition" class="equipment-create__select">
+            <option value="excellent">Excellent</option>
+            <option value="good">Good</option>
+            <option value="fair">Fair</option>
+            <option value="poor">Poor</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-create__section">
+      <h2 class="equipment-create__section-title">Pricing</h2>
+      
+      <div class="equipment-create__form-row">
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Hourly Rate ($) *</label>
+          <input 
+            type="number" 
+            formControlName="hourlyRate"
+            class="equipment-create__input"
+            placeholder="0.00">
+        </div>
+
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Daily Rate ($) *</label>
+          <input 
+            type="number" 
+            formControlName="dailyRate"
+            class="equipment-create__input"
+            placeholder="0.00">
+        </div>
+
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Weekly Rate ($) *</label>
+          <input 
+            type="number" 
+            formControlName="weeklyRate"
+            class="equipment-create__input"
+            placeholder="0.00">
+        </div>
+
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Monthly Rate ($) *</label>
+          <input 
+            type="number" 
+            formControlName="monthlyRate"
+            class="equipment-create__input"
+            placeholder="0.00">
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-create__section">
+      <h2 class="equipment-create__section-title">Location</h2>
+      
+      <div class="equipment-create__form-group">
+        <label class="equipment-create__label">Address *</label>
+        <input 
+          type="text" 
+          formControlName="address"
+          class="equipment-create__input"
+          placeholder="Street address">
+      </div>
+
+      <div class="equipment-create__form-row">
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">City *</label>
+          <input 
+            type="text" 
+            formControlName="city"
+            class="equipment-create__input"
+            placeholder="City">
+        </div>
+
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">State *</label>
+          <input 
+            type="text" 
+            formControlName="state"
+            class="equipment-create__input"
+            placeholder="State">
+        </div>
+
+        <div class="equipment-create__form-group">
+          <label class="equipment-create__label">ZIP Code *</label>
+          <input 
+            type="text" 
+            formControlName="zipCode"
+            class="equipment-create__input"
+            placeholder="ZIP Code">
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-create__actions">
+      <button 
+        type="button" 
+        class="equipment-create__btn equipment-create__btn--secondary"
+        (click)="onCancel()">
+        Cancel
+      </button>
+      <button 
+        type="submit" 
+        class="equipment-create__btn equipment-create__btn--primary"
+        [disabled]="equipmentForm.invalid || isLoading">
+        <span *ngIf="!isLoading">Create Equipment</span>
+        <span *ngIf="isLoading">Creating...</span>
+      </button>
+    </div>
+  </form>
+</div>

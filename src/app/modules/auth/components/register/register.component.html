@@ -1,0 +1,187 @@
+<div class="register">
+  <div class="register__container">
+    <div class="register__card">
+      <div class="register__header">
+        <h1 class="register__title">Join FarmRent</h1>
+        <p class="register__subtitle">Create your farm equipment rental account</p>
+      </div>
+      
+      <form class="register__form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="register__row">
+          <div class="register__field">
+            <label class="register__label" for="firstName">First Name</label>
+            <input 
+              class="register__input" 
+              id="firstName"
+              type="text" 
+              formControlName="firstName" 
+              placeholder="Enter your first name"
+              [class.register__input--error]="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched">
+            <div class="register__error" *ngIf="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched">
+              <span *ngIf="registerForm.get('firstName')?.hasError('required')">First name is required</span>
+            </div>
+          </div>
+
+          <div class="register__field">
+            <label class="register__label" for="lastName">Last Name</label>
+            <input 
+              class="register__input" 
+              id="lastName"
+              type="text" 
+              formControlName="lastName" 
+              placeholder="Enter your last name"
+              [class.register__input--error]="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched">
+            <div class="register__error" *ngIf="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched">
+              <span *ngIf="registerForm.get('lastName')?.hasError('required')">Last name is required</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="register__field">
+          <label class="register__label" for="email">Email</label>
+          <input 
+            class="register__input" 
+            id="email"
+            type="email" 
+            formControlName="email" 
+            placeholder="Enter your email"
+            [class.register__input--error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+          <div class="register__error" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            <span *ngIf="registerForm.get('email')?.hasError('required')">Email is required</span>
+            <span *ngIf="registerForm.get('email')?.hasError('email')">Please enter a valid email</span>
+          </div>
+        </div>
+
+        <div class="register__row">
+          <div class="register__field">
+            <label class="register__label" for="password">Password</label>
+            <input 
+              class="register__input" 
+              id="password"
+              type="password" 
+              formControlName="password" 
+              placeholder="Enter your password"
+              [class.register__input--error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            <div class="register__error" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+              <span *ngIf="registerForm.get('password')?.hasError('required')">Password is required</span>
+              <span *ngIf="registerForm.get('password')?.hasError('minlength')">Password must be at least 6 characters</span>
+            </div>
+          </div>
+
+          <div class="register__field">
+            <label class="register__label" for="confirmPassword">Confirm Password</label>
+            <input 
+              class="register__input" 
+              id="confirmPassword"
+              type="password" 
+              formControlName="confirmPassword" 
+              placeholder="Confirm your password"
+              [class.register__input--error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+            <div class="register__error" *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+              <span *ngIf="registerForm.get('confirmPassword')?.hasError('required')">Please confirm your password</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="register__error" *ngIf="registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched">
+          Passwords do not match
+        </div>
+
+        <div class="register__field">
+          <label class="register__label" for="phoneNumber">Phone Number</label>
+          <input 
+            class="register__input" 
+            id="phoneNumber"
+            type="tel" 
+            formControlName="phoneNumber" 
+            placeholder="Enter your phone number"
+            [class.register__input--error]="registerForm.get('phoneNumber')?.invalid && registerForm.get('phoneNumber')?.touched">
+          <div class="register__error" *ngIf="registerForm.get('phoneNumber')?.invalid && registerForm.get('phoneNumber')?.touched">
+            <span *ngIf="registerForm.get('phoneNumber')?.hasError('required')">Phone number is required</span>
+          </div>
+        </div>
+
+        <div class="register__field">
+          <label class="register__label" for="address">Address</label>
+          <input 
+            class="register__input" 
+            id="address"
+            type="text" 
+            formControlName="address" 
+            placeholder="Enter your address"
+            [class.register__input--error]="registerForm.get('address')?.invalid && registerForm.get('address')?.touched">
+          <div class="register__error" *ngIf="registerForm.get('address')?.invalid && registerForm.get('address')?.touched">
+            <span *ngIf="registerForm.get('address')?.hasError('required')">Address is required</span>
+          </div>
+        </div>
+
+        <div class="register__row">
+          <div class="register__field">
+            <label class="register__label" for="city">City</label>
+            <input 
+              class="register__input" 
+              id="city"
+              type="text" 
+              formControlName="city" 
+              placeholder="Enter your city"
+              [class.register__input--error]="registerForm.get('city')?.invalid && registerForm.get('city')?.touched">
+            <div class="register__error" *ngIf="registerForm.get('city')?.invalid && registerForm.get('city')?.touched">
+              <span *ngIf="registerForm.get('city')?.hasError('required')">City is required</span>
+            </div>
+          </div>
+
+          <div class="register__field">
+            <label class="register__label" for="state">State</label>
+            <input 
+              class="register__input" 
+              id="state"
+              type="text" 
+              formControlName="state" 
+              placeholder="Enter your state"
+              [class.register__input--error]="registerForm.get('state')?.invalid && registerForm.get('state')?.touched">
+            <div class="register__error" *ngIf="registerForm.get('state')?.invalid && registerForm.get('state')?.touched">
+              <span *ngIf="registerForm.get('state')?.hasError('required')">State is required</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="register__field">
+          <label class="register__label" for="zipCode">ZIP Code</label>
+          <input 
+            class="register__input" 
+            id="zipCode"
+            type="text" 
+            formControlName="zipCode" 
+            placeholder="Enter your ZIP code"
+            [class.register__input--error]="registerForm.get('zipCode')?.invalid && registerForm.get('zipCode')?.touched">
+          <div class="register__error" *ngIf="registerForm.get('zipCode')?.invalid && registerForm.get('zipCode')?.touched">
+            <span *ngIf="registerForm.get('zipCode')?.hasError('required')">ZIP code is required</span>
+          </div>
+        </div>
+
+        <div class="register__field">
+          <label class="register__label" for="userType">I am an</label>
+          <select 
+            class="register__select" 
+            id="userType"
+            formControlName="userType"
+            [class.register__select--error]="registerForm.get('userType')?.invalid && registerForm.get('userType')?.touched">
+            <option *ngFor="let type of userTypes" [value]="type.value">{{ type.label }}</option>
+          </select>
+        </div>
+
+        <button 
+          class="register__button register__button--primary" 
+          type="submit" 
+          [disabled]="registerForm.invalid || isLoading">
+          <span *ngIf="!isLoading">Create Account</span>
+          <span *ngIf="isLoading">Creating Account...</span>
+        </button>
+      </form>
+
+      <div class="register__footer">
+        <a class="register__link" routerLink="/auth/login">Already have an account? Login</a>
+      </div>
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,109 @@
+<div class="equipment-list">
+  <div class="equipment-list__header">
+    <div class="equipment-list__header-content">
+      <div>
+        <h1 class="equipment-list__title">Farm Equipment</h1>
+        <p class="equipment-list__subtitle">Find the perfect equipment for your farming needs</p>
+      </div>
+      <button 
+        class="equipment-list__create-btn" 
+        (click)="createEquipment()">
+        <span class="equipment-list__create-icon">+</span>
+        Add Equipment
+      </button>
+    </div>
+  </div>
+
+  <div class="equipment-list__filters">
+    <div class="equipment-list__search">
+      <input 
+        class="equipment-list__search-input" 
+        type="text" 
+        placeholder="Search equipment..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearchChange()">
+    </div>
+
+    <div class="equipment-list__filter-row">
+      <div class="equipment-list__filter">
+        <label class="equipment-list__filter-label">Category</label>
+        <select 
+          class="equipment-list__filter-select" 
+          [(ngModel)]="selectedCategory"
+          (change)="onCategoryChange()">
+          <option *ngFor="let category of categories" [value]="category.value">
+            {{ category.label }}
+          </option>
+        </select>
+      </div>
+
+      <div class="equipment-list__filter">
+        <label class="equipment-list__filter-label">Price Range</label>
+        <div class="equipment-list__price-range">
+          <input 
+            class="equipment-list__price-input" 
+            type="number" 
+            placeholder="Min"
+            [(ngModel)]="priceRange.min"
+            (input)="onPriceRangeChange()">
+          <span class="equipment-list__price-separator">-</span>
+          <input 
+            class="equipment-list__price-input" 
+            type="number" 
+            placeholder="Max"
+            [(ngModel)]="priceRange.max"
+            (input)="onPriceRangeChange()">
+        </div>
+      </div>
+
+      <div class="equipment-list__filter">
+        <label class="equipment-list__filter-label">
+          <input 
+            class="equipment-list__checkbox" 
+            type="checkbox"
+            [(ngModel)]="showOnlyAvailable"
+            (change)="onAvailabilityChange()">
+          Available Only
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="equipment-list__content">
+    <div *ngIf="isLoading" class="equipment-list__loading">
+      <div class="equipment-list__spinner"></div>
+      <p>Loading equipment...</p>
+    </div>
+
+    <div *ngIf="!isLoading && filteredEquipment.length === 0" class="equipment-list__empty">
+      <p>No equipment found matching your criteria.</p>
+    </div>
+
+    <div *ngIf="!isLoading && filteredEquipment.length > 0" class="equipment-list__grid">
+      <div 
+        *ngFor="let item of filteredEquipment" 
+        class="equipment-list__card"
+        (click)="viewEquipment(item.id)">
+        <div class="equipment-list__card-image">
+          <img [src]="getEquipmentImage(item)" [alt]="item.title">
+          <div class="equipment-list__card-badge" *ngIf="!item.isAvailable">
+            Not Available
+          </div>
+        </div>
+        
+        <div class="equipment-list__card-content">
+          <h3 class="equipment-list__card-title">{{ item.title }}</h3>
+          <p class="equipment-list__card-location">{{ item.location.city }}, {{ item.location.state }}</p>
+          <div class="equipment-list__card-rating" *ngIf="item.rating > 0">
+            <span class="equipment-list__stars">★★★★★</span>
+            <span class="equipment-list__rating-text">{{ item.rating }} ({{ item.totalReviews }})</span>
+          </div>
+          <div class="equipment-list__card-price">
+            <span class="equipment-list__price-amount">{{ formatPrice(item.dailyRate) }}</span>
+            <span class="equipment-list__price-period">/day</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

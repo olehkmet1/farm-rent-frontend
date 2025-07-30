@@ -1,0 +1,54 @@
+<div class="login">
+  <div class="login__container">
+    <div class="login__card">
+      <div class="login__header">
+        <h1 class="login__title">Login to FarmRent</h1>
+        <p class="login__subtitle">Access your farm equipment rental account</p>
+      </div>
+      
+      <form class="login__form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="login__field">
+          <label class="login__label" for="email">Email</label>
+          <input 
+            class="login__input" 
+            id="email"
+            type="email" 
+            formControlName="email" 
+            placeholder="Enter your email"
+            [class.login__input--error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          <div class="login__error" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            <span *ngIf="loginForm.get('email')?.hasError('required')">Email is required</span>
+            <span *ngIf="loginForm.get('email')?.hasError('email')">Please enter a valid email</span>
+          </div>
+        </div>
+
+        <div class="login__field">
+          <label class="login__label" for="password">Password</label>
+          <input 
+            class="login__input" 
+            id="password"
+            type="password" 
+            formControlName="password" 
+            placeholder="Enter your password"
+            [class.login__input--error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          <div class="login__error" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <span *ngIf="loginForm.get('password')?.hasError('required')">Password is required</span>
+            <span *ngIf="loginForm.get('password')?.hasError('minlength')">Password must be at least 6 characters</span>
+          </div>
+        </div>
+
+        <button 
+          class="login__button login__button--primary" 
+          type="submit" 
+          [disabled]="loginForm.invalid || isLoading">
+          <span *ngIf="!isLoading">Login</span>
+          <span *ngIf="isLoading">Logging in...</span>
+        </button>
+      </form>
+
+      <div class="login__footer">
+        <a class="login__link" routerLink="/auth/register">Don't have an account? Register</a>
+      </div>
+    </div>
+  </div>
+</div> 

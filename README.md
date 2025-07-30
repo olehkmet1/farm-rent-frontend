@@ -1,59 +1,170 @@
-# FarmRentFrontend
+# Farm Equipment Rental Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.3.
+A modern Angular frontend for the farm equipment rental platform, built with TypeScript, SCSS, and following Angular best practices.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Modern Angular Architecture**: Built with Angular 17+ using standalone components for shared modules
+- **Lazy Loading**: Feature modules are lazy-loaded for optimal performance
+- **BEM CSS Methodology**: Consistent and maintainable CSS using BEM naming convention
+- **TypeScript Interfaces**: Strong typing with proper interface naming (`I` prefix)
+- **Responsive Design**: Mobile-first approach with modern CSS Grid and Flexbox
+- **Authentication**: JWT-based authentication with route guards
+- **Component Architecture**: Modular component structure with separate HTML templates and SCSS files
 
-```bash
-ng serve
+## Tech Stack
+
+- **Framework**: Angular 17+
+- **Language**: TypeScript
+- **Styling**: SCSS with BEM methodology
+- **State Management**: RxJS with BehaviorSubject
+- **HTTP Client**: Angular HttpClient with interceptors
+- **Routing**: Angular Router with lazy loading
+
+## Project Structure
+
+```
+src/app/
+├── components/           # Feature components
+│   ├── auth/            # Authentication module (lazy-loaded)
+│   │   ├── login.component.ts
+│   │   ├── login.component.html
+│   │   ├── login.component.scss
+│   │   ├── register.component.ts
+│   │   ├── register.component.html
+│   │   ├── register.component.scss
+│   │   └── auth.module.ts
+│   ├── equipment/       # Equipment module (lazy-loaded)
+│   │   ├── list/
+│   │   │   ├── equipment-list.component.ts
+│   │   │   ├── equipment-list.component.html
+│   │   │   └── equipment-list.component.scss
+│   │   └── equipment.module.ts
+│   ├── bookings/        # Bookings module (lazy-loaded)
+│   └── dashboard/       # Dashboard module (lazy-loaded)
+├── shared/              # Shared resources
+│   ├── components/      # Standalone shared components
+│   │   └── notification.component.ts
+│   ├── interfaces/      # TypeScript interfaces
+│   │   ├── user.interface.ts
+│   │   ├── equipment.interface.ts
+│   │   └── booking.interface.ts
+│   └── enums/          # TypeScript enums
+├── services/           # Application services
+│   ├── auth.service.ts
+│   ├── equipment.service.ts
+│   └── bookings.service.ts
+├── guards/             # Route guards
+│   └── auth.guard.ts
+├── interceptors/       # HTTP interceptors
+│   └── auth.interceptor.ts
+└── app.routes.ts       # Main routing configuration
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Architecture Principles
 
-## Code scaffolding
+### Component Structure
+- **Feature Components**: Regular components declared in feature modules
+- **Shared Components**: Standalone components for reusability across modules
+- **Separate Files**: HTML templates and SCSS files are separate from component logic
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### CSS Methodology
+- **BEM Naming**: Block__Element--Modifier convention
+- **SCSS Nesting**: Proper nesting for maintainable styles
+- **Responsive Design**: Mobile-first with CSS Grid and Flexbox
 
+### TypeScript Conventions
+- **Interface Naming**: All interfaces use `I` prefix (e.g., `IUser`, `IEquipment`)
+- **Type Safety**: Strong typing throughout the application
+- **Service Pattern**: Injectable services for API communication
+
+## Installation
+
+1. Navigate to the frontend directory:
 ```bash
-ng generate component component-name
+cd frontend/farm-rent-frontend
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+2. Install dependencies:
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
-
-To build the project run:
-
+3. Start the development server:
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The application will be available at `http://localhost:4200`
 
-## Running unit tests
+## Development
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
+### Running the Application
 ```bash
-ng test
+# Development mode
+npm start
+
+# Production build
+npm run build
+
+# Unit tests
+npm test
+
+# E2E tests
+npm run e2e
 ```
 
-## Running end-to-end tests
+### Code Style
+- Follow Angular style guide
+- Use BEM methodology for CSS classes
+- Implement proper TypeScript interfaces
+- Write meaningful component and method names
 
-For end-to-end (e2e) testing, run:
+### Adding New Features
+1. Create feature module with lazy loading
+2. Add components to the module
+3. Update routing configuration
+4. Follow BEM naming for CSS
+5. Create proper TypeScript interfaces
 
-```bash
-ng e2e
-```
+## API Integration
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The frontend communicates with the NestJS backend API:
 
-## Additional Resources
+- **Base URL**: `http://localhost:3000`
+- **Authentication**: JWT tokens via HTTP interceptor
+- **Error Handling**: Centralized error handling in services
+- **Type Safety**: Strongly typed API responses
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Key Features
+
+### Authentication
+- Login and registration forms
+- JWT token management
+- Route protection with guards
+- Automatic token injection via interceptor
+
+### Equipment Management
+- Equipment listing with search and filters
+- Category-based filtering
+- Price range filtering
+- Availability filtering
+- Responsive card layout
+
+### Responsive Design
+- Mobile-first approach
+- CSS Grid for layouts
+- Flexbox for component alignment
+- Breakpoint-based responsive design
+
+## Contributing
+
+1. Follow the established architecture patterns
+2. Use BEM methodology for CSS
+3. Implement proper TypeScript interfaces
+4. Write unit tests for new features
+5. Ensure responsive design works on all devices
+
+## License
+
+This project is licensed under the MIT License.
