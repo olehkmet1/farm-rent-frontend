@@ -1,3 +1,5 @@
+import { UserRole } from '../../shared/enums/user-roles.enum';
+
 export interface IUser {
   id: string;
   email: string;
@@ -8,8 +10,9 @@ export interface IUser {
   city: string;
   state: string;
   zipCode: string;
-  userType: 'owner' | 'renter';
+  role: UserRole;
   isVerified: boolean;
+  isActive: boolean;
   rating: number;
   totalReviews: number;
   totalRentals: number;
@@ -28,8 +31,9 @@ export interface IUserProfile {
   city: string;
   state: string;
   zipCode: string;
-  userType: 'owner' | 'renter';
+  role: UserRole;
   isVerified: boolean;
+  isActive: boolean;
   rating: number;
   totalReviews: number;
   totalRentals: number;

@@ -160,13 +160,13 @@
         </div>
 
         <div class="register__field">
-          <label class="register__label" for="userType">I am an</label>
+          <label class="register__label" for="role">I am an</label>
           <select 
             class="register__select" 
-            id="userType"
-            formControlName="userType"
-            [class.register__select--error]="registerForm.get('userType')?.invalid && registerForm.get('userType')?.touched">
-            <option *ngFor="let type of userTypes" [value]="type.value">{{ type.label }}</option>
+            id="role"
+            formControlName="role"
+            [class.register__select--error]="registerForm.get('role')?.invalid && registerForm.get('role')?.touched">
+            <option *ngFor="let role of userRoles" [value]="role.value">{{ role.label }}</option>
           </select>
         </div>
 

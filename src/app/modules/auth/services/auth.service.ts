@@ -8,6 +8,8 @@ export interface ILoginRequest {
   password: string;
 }
 
+import { UserRole } from '../../shared/enums/user-roles.enum';
+
 export interface IRegisterRequest {
   email: string;
   password: string;
@@ -18,7 +20,7 @@ export interface IRegisterRequest {
   city: string;
   state: string;
   zipCode: string;
-  userType: 'owner' | 'renter';
+  role: UserRole;
 }
 
 export interface IAuthResponse {

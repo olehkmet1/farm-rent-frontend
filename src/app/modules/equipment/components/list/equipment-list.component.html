@@ -6,6 +6,7 @@
         <p class="equipment-list__subtitle">Find the perfect equipment for your farming needs</p>
       </div>
       <button 
+        *ngIf="canCreateEquipment()"
         class="equipment-list__create-btn" 
         (click)="createEquipment()">
         <span class="equipment-list__create-icon">+</span>

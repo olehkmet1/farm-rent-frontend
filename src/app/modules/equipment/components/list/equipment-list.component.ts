@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { EquipmentService, IEquipmentFilters } from '../../services/equipment.service';
 import { IEquipment, EquipmentCategory } from '../../interfaces/equipment.interface';
+import { RoleGuardService } from '../../../shared/services/role-guard.service';
 
 @Component({
   selector: 'app-equipment-list',
@@ -31,7 +32,8 @@ export class EquipmentListComponent implements OnInit {
 
   constructor(
     private equipmentService: EquipmentService,
-    private router: Router
+    private router: Router,
+    private roleGuardService: RoleGuardService
   ) {}
 
   ngOnInit(): void {
@@ -108,6 +110,10 @@ export class EquipmentListComponent implements OnInit {
 
   createEquipment(): void {
     this.router.navigate(['/equipment/create']);
+  }
+
+  canCreateEquipment(): boolean {
+    return this.roleGuardService.canCreateEquipment();
   }
 
   getEquipmentImage(equipment: IEquipment): string {

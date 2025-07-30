@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService, IRegisterRequest } from '../../services/auth.service';
+import { UserRole, USER_ROLE_LABELS } from '../../../shared/enums/user-roles.enum';
 
 @Component({
   selector: 'app-register',
@@ -12,9 +13,9 @@ import { AuthService, IRegisterRequest } from '../../services/auth.service';
 export class RegisterComponent {
   registerForm: FormGroup;
   isLoading = false;
-  userTypes = [
-    { value: 'owner', label: 'Equipment Owner' },
-    { value: 'renter', label: 'Equipment Renter' }
+  userRoles = [
+    { value: UserRole.OWNER, label: USER_ROLE_LABELS[UserRole.OWNER] },
+    { value: UserRole.RENTER, label: USER_ROLE_LABELS[UserRole.RENTER] }
   ];
 
   constructor(
@@ -33,7 +34,7 @@ export class RegisterComponent {
       city: ['', [Validators.required]],
       state: ['', [Validators.required]],
       zipCode: ['', [Validators.required]],
-      userType: ['renter', [Validators.required]]
+      role: [UserRole.RENTER, [Validators.required]]
     }, { validators: this.passwordMatchValidator });
   }
 
@@ -52,7 +53,7 @@ export class RegisterComponent {
         city: formValue.city,
         state: formValue.state,
         zipCode: formValue.zipCode,
-        userType: formValue.userType
+        role: formValue.role
       };
 
       this.authService.register(registerRequest).subscribe({
