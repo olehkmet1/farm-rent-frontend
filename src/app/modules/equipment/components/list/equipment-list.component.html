@@ -15,60 +15,7 @@
     </div>
   </div>
 
-  <div class="equipment-list__filters">
-    <div class="equipment-list__search">
-      <input 
-        class="equipment-list__search-input" 
-        type="text" 
-        placeholder="Search equipment..."
-        [(ngModel)]="searchQuery"
-        (input)="onSearchChange()">
-    </div>
-
-    <div class="equipment-list__filter-row">
-      <div class="equipment-list__filter">
-        <label class="equipment-list__filter-label">Category</label>
-        <select 
-          class="equipment-list__filter-select" 
-          [(ngModel)]="selectedCategory"
-          (change)="onCategoryChange()">
-          <option *ngFor="let category of categories" [value]="category.value">
-            {{ category.label }}
-          </option>
-        </select>
-      </div>
-
-      <div class="equipment-list__filter">
-        <label class="equipment-list__filter-label">Price Range</label>
-        <div class="equipment-list__price-range">
-          <input 
-            class="equipment-list__price-input" 
-            type="number" 
-            placeholder="Min"
-            [(ngModel)]="priceRange.min"
-            (input)="onPriceRangeChange()">
-          <span class="equipment-list__price-separator">-</span>
-          <input 
-            class="equipment-list__price-input" 
-            type="number" 
-            placeholder="Max"
-            [(ngModel)]="priceRange.max"
-            (input)="onPriceRangeChange()">
-        </div>
-      </div>
-
-      <div class="equipment-list__filter">
-        <label class="equipment-list__filter-label">
-          <input 
-            class="equipment-list__checkbox" 
-            type="checkbox"
-            [(ngModel)]="showOnlyAvailable"
-            (change)="onAvailabilityChange()">
-          Available Only
-        </label>
-      </div>
-    </div>
-  </div>
+  <app-equipment-search (searchFilters)="onSearchFilters($event)"></app-equipment-search>
 
   <div class="equipment-list__content">
     <div *ngIf="isLoading" class="equipment-list__loading">

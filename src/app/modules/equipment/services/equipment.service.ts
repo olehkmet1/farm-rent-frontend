@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { IEquipment, EquipmentCategory } from '../interfaces/equipment.interface';
+import { EquipmentType } from '../../shared/enums/equipment-types.enum';
 
 export interface IEquipmentFilters {
   category?: EquipmentCategory;
@@ -14,6 +15,7 @@ export interface IEquipmentFilters {
 export interface ICreateEquipmentRequest {
   title: string;
   description: string;
+  equipmentType: EquipmentType;
   category: EquipmentCategory;
   subcategory: string;
   brand: string;

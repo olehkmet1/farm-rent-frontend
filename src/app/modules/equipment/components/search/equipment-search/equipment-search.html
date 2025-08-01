@@ -1,0 +1,126 @@
+<div class="equipment-search">
+  <div class="equipment-search__header">
+    <h2 class="equipment-search__title">Find Equipment</h2>
+    <button 
+      type="button" 
+      class="equipment-search__toggle-btn"
+      (click)="toggleAdvancedSearch()">
+      {{ isAdvancedSearchVisible ? 'Hide' : 'Show' }} Advanced Search
+    </button>
+  </div>
+
+  <form [formGroup]="searchForm" class="equipment-search__form">
+    <!-- Basic Search -->
+    <div class="equipment-search__basic">
+      <div class="equipment-search__search-bar">
+        <input 
+          type="text" 
+          formControlName="query"
+          class="equipment-search__input"
+          placeholder="Search equipment by name, brand, or description...">
+        <button 
+          type="button" 
+          class="equipment-search__search-btn"
+          (click)="onSearch()">
+          <i class="fas fa-search"></i>
+          Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Advanced Search -->
+    <div class="equipment-search__advanced" *ngIf="isAdvancedSearchVisible">
+      <div class="equipment-search__filters">
+        <div class="equipment-search__filter-row">
+          <div class="equipment-search__filter-group">
+            <label class="equipment-search__label">Equipment Type</label>
+            <select formControlName="equipmentType" class="equipment-search__select">
+              <option value="">All Types</option>
+              <optgroup *ngFor="let category of getEquipmentTypesByCategory() | keyvalue" [label]="category.key">
+                <option *ngFor="let type of category.value" [value]="type">
+                  {{ type.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()) }}
+                </option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="equipment-search__filter-group">
+            <label class="equipment-search__label">Category</label>
+            <select formControlName="category" class="equipment-search__select">
+              <option value="">All Categories</option>
+              <option *ngFor="let category of categories" [value]="category">
+                {{ category.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()) }}
+              </option>
+            </select>
+          </div>
+
+          <div class="equipment-search__filter-group">
+            <label class="equipment-search__label">Condition</label>
+            <select formControlName="condition" class="equipment-search__select">
+              <option value="">Any Condition</option>
+              <option *ngFor="let condition of conditionOptions" [value]="condition.value">
+                {{ condition.label }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="equipment-search__filter-row">
+          <div class="equipment-search__filter-group">
+            <label class="equipment-search__label">Min Price (Daily)</label>
+            <input 
+              type="number" 
+              formControlName="minPrice"
+              class="equipment-search__input"
+              placeholder="Min price">
+          </div>
+
+          <div class="equipment-search__filter-group">
+            <label class="equipment-search__label">Max Price (Daily)</label>
+            <input 
+              type="number" 
+              formControlName="maxPrice"
+              class="equipment-search__input"
+              placeholder="Max price">
+          </div>
+
+          <div class="equipment-search__filter-group">
+            <label class="equipment-search__label">Location</label>
+            <input 
+              type="text" 
+              formControlName="location"
+              class="equipment-search__input"
+              placeholder="City, State, or ZIP">
+          </div>
+        </div>
+
+        <div class="equipment-search__filter-row">
+          <div class="equipment-search__filter-group">
+            <label class="equipment-search__checkbox-label">
+              <input 
+                type="checkbox" 
+                formControlName="available"
+                class="equipment-search__checkbox">
+              Available Only
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="equipment-search__actions">
+        <button 
+          type="button" 
+          class="equipment-search__btn equipment-search__btn--secondary"
+          (click)="onClearFilters()">
+          Clear Filters
+        </button>
+        <button 
+          type="button" 
+          class="equipment-search__btn equipment-search__btn--primary"
+          (click)="onSearch()">
+          Apply Filters
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

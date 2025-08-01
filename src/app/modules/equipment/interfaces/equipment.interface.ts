@@ -1,8 +1,11 @@
+import { EquipmentType } from '../../shared/enums/equipment-types.enum';
+
 export interface IEquipment {
   id: string;
   ownerId: string;
   title: string;
   description: string;
+  equipmentType: EquipmentType;
   category: EquipmentCategory;
   subcategory: string;
   brand: string;

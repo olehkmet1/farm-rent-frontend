@@ -104,6 +104,17 @@ export class EquipmentListComponent implements OnInit {
     this.loadEquipment();
   }
 
+  onSearchFilters(filters: IEquipmentFilters): void {
+    // Update local filters based on search component
+    this.selectedCategory = filters.category || '';
+    this.priceRange.min = filters.minPrice || 0;
+    this.priceRange.max = filters.maxPrice || 1000;
+    this.showOnlyAvailable = filters.available || false;
+    
+    // Reload equipment with new filters
+    this.loadEquipment();
+  }
+
   viewEquipment(id: string): void {
     this.router.navigate(['/equipment', id]);
   }

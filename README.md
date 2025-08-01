@@ -14,69 +14,13 @@ A modern Angular frontend for the farm equipment rental platform, built with Typ
 
 ## Tech Stack
 
-- **Framework**: Angular 17+
+- **Framework**: Angular 20+
 - **Language**: TypeScript
 - **Styling**: SCSS with BEM methodology
 - **State Management**: RxJS with BehaviorSubject
 - **HTTP Client**: Angular HttpClient with interceptors
 - **Routing**: Angular Router with lazy loading
 
-## Project Structure
-
-```
-src/app/
-├── components/           # Feature components
-│   ├── auth/            # Authentication module (lazy-loaded)
-│   │   ├── login.component.ts
-│   │   ├── login.component.html
-│   │   ├── login.component.scss
-│   │   ├── register.component.ts
-│   │   ├── register.component.html
-│   │   ├── register.component.scss
-│   │   └── auth.module.ts
-│   ├── equipment/       # Equipment module (lazy-loaded)
-│   │   ├── list/
-│   │   │   ├── equipment-list.component.ts
-│   │   │   ├── equipment-list.component.html
-│   │   │   └── equipment-list.component.scss
-│   │   └── equipment.module.ts
-│   ├── bookings/        # Bookings module (lazy-loaded)
-│   └── dashboard/       # Dashboard module (lazy-loaded)
-├── shared/              # Shared resources
-│   ├── components/      # Standalone shared components
-│   │   └── notification.component.ts
-│   ├── interfaces/      # TypeScript interfaces
-│   │   ├── user.interface.ts
-│   │   ├── equipment.interface.ts
-│   │   └── booking.interface.ts
-│   └── enums/          # TypeScript enums
-├── services/           # Application services
-│   ├── auth.service.ts
-│   ├── equipment.service.ts
-│   └── bookings.service.ts
-├── guards/             # Route guards
-│   └── auth.guard.ts
-├── interceptors/       # HTTP interceptors
-│   └── auth.interceptor.ts
-└── app.routes.ts       # Main routing configuration
-```
-
-## Architecture Principles
-
-### Component Structure
-- **Feature Components**: Regular components declared in feature modules
-- **Shared Components**: Standalone components for reusability across modules
-- **Separate Files**: HTML templates and SCSS files are separate from component logic
-
-### CSS Methodology
-- **BEM Naming**: Block__Element--Modifier convention
-- **SCSS Nesting**: Proper nesting for maintainable styles
-- **Responsive Design**: Mobile-first with CSS Grid and Flexbox
-
-### TypeScript Conventions
-- **Interface Naming**: All interfaces use `I` prefix (e.g., `IUser`, `IEquipment`)
-- **Type Safety**: Strong typing throughout the application
-- **Service Pattern**: Injectable services for API communication
 
 ## Installation
 
@@ -114,21 +58,6 @@ npm test
 npm run e2e
 ```
 
-### Code Style
-- Follow Angular style guide
-- Use BEM methodology for CSS classes
-- Implement proper TypeScript interfaces
-- Write meaningful component and method names
-
-### Adding New Features
-1. Create feature module with lazy loading
-2. Add components to the module
-3. Update routing configuration
-4. Follow BEM naming for CSS
-5. Create proper TypeScript interfaces
-
-## API Integration
-
 The frontend communicates with the NestJS backend API:
 
 - **Base URL**: `http://localhost:3000`
@@ -151,20 +80,3 @@ The frontend communicates with the NestJS backend API:
 - Availability filtering
 - Responsive card layout
 
-### Responsive Design
-- Mobile-first approach
-- CSS Grid for layouts
-- Flexbox for component alignment
-- Breakpoint-based responsive design
-
-## Contributing
-
-1. Follow the established architecture patterns
-2. Use BEM methodology for CSS
-3. Implement proper TypeScript interfaces
-4. Write unit tests for new features
-5. Ensure responsive design works on all devices
-
-## License
-
-This project is licensed under the MIT License.

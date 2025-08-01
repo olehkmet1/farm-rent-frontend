@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { EquipmentService, ICreateEquipmentRequest } from '../../../services/equipment.service';
 import { EquipmentCategory, IEquipment } from '../../../interfaces/equipment.interface';
+import { EquipmentType, EQUIPMENT_TYPE_LABELS, EQUIPMENT_TYPE_CATEGORIES } from '../../../../shared/enums/equipment-types.enum';
 
 @Component({
   selector: 'app-equipment-create',
@@ -13,6 +14,12 @@ import { EquipmentCategory, IEquipment } from '../../../interfaces/equipment.int
 export class EquipmentCreate implements OnInit {
   equipmentForm: FormGroup;
   isLoading = false;
+  equipmentTypes = Object.values(EquipmentType).map(type => ({
+    value: type,
+    label: EQUIPMENT_TYPE_LABELS[type],
+    category: EQUIPMENT_TYPE_CATEGORIES[type]
+  }));
+
   categories = [
     { value: EquipmentCategory.TRACTORS, label: 'Tractors' },
     { value: EquipmentCategory.HARVESTERS, label: 'Harvesters' },
@@ -31,6 +38,7 @@ export class EquipmentCreate implements OnInit {
     this.equipmentForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(3)]],
       description: ['', [Validators.required, Validators.minLength(10)]],
+      equipmentType: ['', [Validators.required]],
       category: ['', [Validators.required]],
       subcategory: ['', [Validators.required]],
       brand: ['', [Validators.required]],
@@ -58,6 +66,7 @@ export class EquipmentCreate implements OnInit {
       const createRequest: ICreateEquipmentRequest = {
         title: formValue.title,
         description: formValue.description,
+        equipmentType: formValue.equipmentType,
         category: formValue.category,
         subcategory: formValue.subcategory,
         brand: formValue.brand,

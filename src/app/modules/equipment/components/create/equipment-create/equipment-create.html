@@ -23,6 +23,21 @@
         </div>
 
         <div class="equipment-create__form-group">
+          <label class="equipment-create__label">Equipment Type *</label>
+          <select formControlName="equipmentType" class="equipment-create__select">
+            <option value="">Select Equipment Type</option>
+            <option *ngFor="let type of equipmentTypes" [value]="type.value">
+              {{ type.label }}
+            </option>
+          </select>
+          <div class="equipment-create__error" *ngIf="equipmentForm.get('equipmentType')?.invalid && equipmentForm.get('equipmentType')?.touched">
+            Equipment type is required
+          </div>
+        </div>
+      </div>
+
+      <div class="equipment-create__form-row">
+        <div class="equipment-create__form-group">
           <label class="equipment-create__label">Category *</label>
           <select formControlName="category" class="equipment-create__select">
             <option value="">Select Category</option>

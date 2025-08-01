@@ -1,0 +1,29 @@
+<div class="equipment-type-selector">
+  <select 
+    class="equipment-type-selector__select"
+    [value]="selectedType"
+    (change)="onTypeChange($event)"
+    [required]="required"
+    [disabled]="disabled">
+    
+    <option value="" [disabled]="required">{{ placeholder }}</option>
+    
+    <ng-container *ngIf="showCategory">
+      <optgroup *ngFor="let category of getEquipmentTypesByCategory() | keyvalue" [label]="category.key">
+        <option 
+          *ngFor="let type of category.value" 
+          [value]="type.value">
+          {{ type.label }}
+        </option>
+      </optgroup>
+    </ng-container>
+    
+    <ng-container *ngIf="!showCategory">
+      <option 
+        *ngFor="let type of equipmentTypes" 
+        [value]="type.value">
+        {{ type.label }}
+      </option>
+    </ng-container>
+  </select>
+</div>

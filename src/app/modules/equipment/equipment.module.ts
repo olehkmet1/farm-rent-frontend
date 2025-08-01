@@ -6,6 +6,7 @@ import { EquipmentListComponent } from './components/list/equipment-list.compone
 import { EquipmentCreate } from './components/create/equipment-create/equipment-create';
 import { EquipmentDetail } from './components/detail/equipment-detail/equipment-detail';
 import { EquipmentEdit } from './components/edit/equipment-edit/equipment-edit';
+import { EquipmentSearchComponent } from './components/search/equipment-search/equipment-search';
 
 const routes: Routes = [
   { path: '', component: EquipmentListComponent },
@@ -27,7 +28,8 @@ const routes: Routes = [
     EquipmentListComponent,
     EquipmentCreate,
     EquipmentDetail,
-    EquipmentEdit
+    EquipmentEdit,
+    EquipmentSearchComponent
   ],
   exports: []
 })
