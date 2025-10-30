@@ -1,1 +1,46 @@
-<p>header works!</p>
+<header class="header">
+  <div class="header__container">
+    <div class="header__brand">
+      <h1 class="header__logo" (click)="navigateToEquipment()">FarmRent</h1>
+    </div>
+
+    <nav class="header__nav">
+      <ul class="header__nav-list">
+        <li class="header__nav-item">
+          <a class="header__nav-link" (click)="navigateToEquipment()">Equipment</a>
+        </li>
+        <li class="header__nav-item" *ngIf="isAuthenticated()">
+          <a class="header__nav-link" (click)="navigateToBookings()">My Bookings</a>
+        </li>
+        <li class="header__nav-item" *ngIf="canAccessAdminPanel()">
+          <a class="header__nav-link" (click)="navigateToAdmin()">Admin</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header__user-menu" *ngIf="isAuthenticated(); else loginSection">
+      <div class="header__user-info">
+        <span class="header__user-name">{{ getUserDisplayName() }}</span>
+      </div>
+      <div class="header__dropdown">
+        <button class="header__dropdown-toggle">
+          <span class="header__user-avatar">{{ getUserDisplayName().charAt(0) }}</span>
+          ▼
+        </button>
+        <div class="header__dropdown-menu">
+          <a class="header__dropdown-item" (click)="navigateToProfile()">Profile</a>
+          <a class="header__dropdown-item" (click)="navigateToEquipment()" *ngIf="canCreateEquipment()">My Equipment</a>
+          <a class="header__dropdown-item" (click)="navigateToBookings()">My Bookings</a>
+          <div class="header__dropdown-divider"></div>
+          <a class="header__dropdown-item" (click)="logout()">Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #loginSection>
+      <div class="header__auth">
+        <button class="header__btn header__btn--secondary" (click)="navigateToLogin()">Login</button>
+      </div>
+    </ng-template>
+  </div>
+</header>

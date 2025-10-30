@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { IEquipment, EquipmentCategory } from '../interfaces/equipment.interface';
 import { EquipmentType } from '../../shared/enums/equipment-types.enum';
+import { environment } from '../../../environments/environment';
 
 export interface IEquipmentFilters {
   category?: EquipmentCategory;
@@ -10,6 +11,7 @@ export interface IEquipmentFilters {
   minPrice?: number;
   maxPrice?: number;
   available?: boolean;
+  query?: string;
 }
 
 export interface ICreateEquipmentRequest {
@@ -58,7 +60,7 @@ export interface IUpdateEquipmentRequest {
   providedIn: 'root'
 })
 export class EquipmentService {
-  private readonly API_URL = 'http://localhost:3000';
+  private readonly API_URL = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 
@@ -79,6 +81,9 @@ export class EquipmentService {
     }
     if (filters?.available !== undefined) {
       params = params.set('available', filters.available.toString());
+    }
+    if (filters?.query) {
+      params = params.set('q', filters.query);
     }
 
     return this.http.get<IEquipment[]>(`${this.API_URL}/equipment`, { params });

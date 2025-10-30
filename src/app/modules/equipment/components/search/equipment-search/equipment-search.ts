@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { EquipmentType, EQUIPMENT_TYPE_CATEGORIES } from '../../../../shared/enums/equipment-types.enum';
 import { EquipmentCategory } from '../../../interfaces/equipment.interface';
 import { IEquipmentFilters } from '../../../services/equipment.service';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
   selector: 'app-equipment-search',
@@ -40,8 +41,11 @@ export class EquipmentSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // Listen to form changes and emit search filters
-    this.searchForm.valueChanges.subscribe(filters => {
+    // Listen to form changes with debouncing for better performance
+    this.searchForm.valueChanges.pipe(
+      debounceTime(500),
+      distinctUntilChanged()
+    ).subscribe(filters => {
       this.emitSearchFilters(filters);
     });
   }
@@ -67,7 +71,8 @@ export class EquipmentSearchComponent implements OnInit {
       location: filters.location || undefined,
       minPrice: filters.minPrice ? Number(filters.minPrice) : undefined,
       maxPrice: filters.maxPrice ? Number(filters.maxPrice) : undefined,
-      available: filters.available
+      available: filters.available,
+      query: filters.query || undefined
     };
 
     this.searchFilters.emit(searchFilters);
@@ -85,5 +90,9 @@ export class EquipmentSearchComponent implements OnInit {
     });
 
     return grouped;
+  }
+
+  formatDisplayText(text: string): string {
+    return text.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
   }
 }

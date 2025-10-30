@@ -36,11 +36,15 @@
             <label class="equipment-search__label">Equipment Type</label>
             <select formControlName="equipmentType" class="equipment-search__select">
               <option value="">All Types</option>
-              <optgroup *ngFor="let category of getEquipmentTypesByCategory() | keyvalue" [label]="category.key">
-                <option *ngFor="let type of category.value" [value]="type">
-                  {{ type.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()) }}
-                </option>
-              </optgroup>
+              @for (category of getEquipmentTypesByCategory() | keyvalue; track category.key) {
+                <optgroup [label]="category.key">
+                  @for (type of category.value; track type) {
+                    <option [value]="type">
+                      {{ formatDisplayText(type) }}
+                    </option>
+                  }
+                </optgroup>
+              }
             </select>
           </div>
 
@@ -48,9 +52,11 @@
             <label class="equipment-search__label">Category</label>
             <select formControlName="category" class="equipment-search__select">
               <option value="">All Categories</option>
-              <option *ngFor="let category of categories" [value]="category">
-                {{ category.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()) }}
-              </option>
+              @for (category of categories; track category) {
+                <option [value]="category">
+                  {{ formatDisplayText(category) }}
+                </option>
+              }
             </select>
           </div>
 
@@ -58,9 +64,11 @@
             <label class="equipment-search__label">Condition</label>
             <select formControlName="condition" class="equipment-search__select">
               <option value="">Any Condition</option>
-              <option *ngFor="let condition of conditionOptions" [value]="condition.value">
-                {{ condition.label }}
-              </option>
+              @for (condition of conditionOptions; track condition.value) {
+                <option [value]="condition.value">
+                  {{ condition.label }}
+                </option>
+              }
             </select>
           </div>
         </div>

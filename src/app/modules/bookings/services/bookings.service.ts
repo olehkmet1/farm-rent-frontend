@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { IBooking, BookingStatus, PaymentStatus } from '../interfaces/booking.interface';
+import { environment } from '../../../environments/environment';
 
 export interface ICreateBookingRequest {
   equipmentId: string;
@@ -21,7 +22,7 @@ export interface IUpdateBookingRequest {
   providedIn: 'root'
 })
 export class BookingsService {
-  private readonly API_URL = 'http://localhost:3000';
+  private readonly API_URL = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 

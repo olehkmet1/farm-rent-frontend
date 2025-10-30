@@ -40,17 +40,17 @@ export class EquipmentListComponent implements OnInit {
     this.loadEquipment();
   }
 
-  loadEquipment(): void {
+  loadEquipment(filters?: IEquipmentFilters): void {
     this.isLoading = true;
     
-    const filters: IEquipmentFilters = {
+    const effectiveFilters: IEquipmentFilters = filters || {
       available: this.showOnlyAvailable ? true : undefined
     };
 
-    this.equipmentService.getAll(filters).subscribe({
+    this.equipmentService.getAll(effectiveFilters).subscribe({
       next: (equipment) => {
         this.equipment = equipment;
-        this.applyFilters();
+        this.filteredEquipment = [...this.equipment];
         this.isLoading = false;
       },
       error: (error) => {
@@ -60,31 +60,48 @@ export class EquipmentListComponent implements OnInit {
     });
   }
 
-  applyFilters(): void {
+  private applyLocalFilters(filters: IEquipmentFilters): void {
     this.filteredEquipment = this.equipment.filter(item => {
-      // Search filter
-      if (this.searchQuery) {
-        const query = this.searchQuery.toLowerCase();
-        const matchesSearch = 
-          item.title.toLowerCase().includes(query) ||
-          item.description.toLowerCase().includes(query) ||
-          item.brand.toLowerCase().includes(query) ||
-          item.model.toLowerCase().includes(query);
-        
-        if (!matchesSearch) return false;
-      }
-
       // Category filter
-      if (this.selectedCategory && item.category !== this.selectedCategory) {
+      if (filters.category && item.category !== filters.category) {
         return false;
       }
 
+      // Location filter
+      if (filters.location) {
+        const location = filters.location.toLowerCase();
+        const matchesLocation = 
+          item.location.city.toLowerCase().includes(location) ||
+          item.location.state.toLowerCase().includes(location) ||
+          item.location.zipCode.includes(location);
+        
+        if (!matchesLocation) return false;
+      }
+
       // Price filter
-      if (item.dailyRate < this.priceRange.min || item.dailyRate > this.priceRange.max) {
+      if (filters.minPrice !== undefined && item.dailyRate < filters.minPrice) {
+        return false;
+      }
+      if (filters.maxPrice !== undefined && item.dailyRate > filters.maxPrice) {
+        return false;
+      }
+
+      // Availability filter
+      if (filters.available !== undefined && item.isAvailable !== filters.available) {
         return false;
       }
 
       return true;
+    });
+  }
+
+  applyFilters(): void {
+    // Legacy method - kept for backward compatibility
+    this.applyLocalFilters({
+      category: this.selectedCategory || undefined,
+      minPrice: this.priceRange.min,
+      maxPrice: this.priceRange.max,
+      available: this.showOnlyAvailable ? true : undefined
     });
   }
 
@@ -105,15 +122,19 @@ export class EquipmentListComponent implements OnInit {
   }
 
   onSearchFilters(filters: IEquipmentFilters): void {
-    // Update local filters based on search component
-    this.selectedCategory = filters.category || '';
-    this.priceRange.min = filters.minPrice || 0;
-    this.priceRange.max = filters.maxPrice || 1000;
-    this.showOnlyAvailable = filters.available || false;
+    // Store search filters
+    this.currentFilters = filters;
     
-    // Reload equipment with new filters
-    this.loadEquipment();
+    // If there's a query, use server-side search
+    if (filters.query) {
+      this.loadEquipment(filters);
+    } else {
+      // Otherwise, filter locally
+      this.applyLocalFilters(filters);
+    }
   }
+
+  private currentFilters: IEquipmentFilters = {};
 
   viewEquipment(id: string): void {
     this.router.navigate(['/equipment', id]);
